@@ -1,0 +1,86 @@
+✅ 1. Core Laravel (Must-Know Questions)
+1. Explain the complete Laravel request lifecycle.
+2. What is the Service Container and how does it work?
+3. Difference between Service Providers and Facades?
+4. Explain Middleware and types of middleware in Laravel.
+5. What is the Repository pattern and why we use it?
+6. How does Laravel handle dependency injection?
+7. Explain Eloquent relationships (One-to-One, One-to-Many, Many-to-Many).
+8. What is API Resource and why is it used?
+9. What are Events & Listeners and when do you use them?
+10. What is Queue, Job, and Worker in Laravel?
+
+✅ 2. Logging (Important for Senior Roles)
+1. How do you implement activity logging in Laravel?
+2. Explain secure logging — what should never be logged?
+3. Which log channels have you used (daily, stack, slack, custom)?
+4. How do you create a custom log channel in Laravel?
+5. How do you avoid logging sensitive data (password, OTP, tokens)?
+6. How do you log API requests for auditing without exposing data?
+7. What is log rotation and how do you configure it?
+8. How do you track user actions using DB-based activity logs?
+9. How do you secure storage/logs on the server?
+10. Have you used Sentry or Bugsnag? What are the benefits?
+
+✅ 3. Security (Mandatory for 5 Years Experience)
+1. How does Laravel protect from SQL Injection?
+2. What is CSRF protection and how does Laravel implement it?
+3. How do you protect APIs using Authentication (Sanctum/Passport/JWT)?
+4. What are the best practices to store API keys & secrets?
+5. How do you prevent mass assignment attacks in Eloquent?
+6. How do you secure file uploads in Laravel?
+7. What is rate-limiting and how do you implement it?
+8. How do you handle XSS protection in Laravel?
+9. What is the importance of APP_KEY in Laravel?
+10. How do you encrypt/decrypt sensitive data in Laravel?
+
+✅ 4. Database & Query Optimization Questions
+1. What is N+1 problem? How do you solve it?
+2. Difference between lazy, eager, and lazy-eager loading?
+3. Where do you use indexes? How do indexes help?
+4. How do you optimize slow SQL queries?
+5. When should you use chunk() vs cursor()?
+6. How do you optimize heavy reporting APIs?
+7. What is the role of Redis in performance optimization?
+8. How do you use caching to speed up Laravel?
+9. How do you use database transactions effectively?
+10. What is the difference between count(), exists(), and pluck()?
+
+✅ 5. API & Microservice Architecture Questions
+1. How do you structure a scalable REST API in Laravel?
+2. What is API Resource and how to use it securely?
+3. How do you secure APIs using rate limiting?
+4. How do you design multi-tenant architecture in Laravel?
+5. Explain how you manage roles & permissions (RBAC).
+6. How do you handle pagination in APIs?
+7. How do you manage versioning in APIs?
+8. What is an Idempotent API and why is it important?
+9. How do you handle concurrency in APIs (like wallet update)?
+10. Difference between monolithic and microservice architecture?
+
+✅ 6. Advanced Laravel & Architecture
+1. Explain Domain Driven Design (DDD) and its layers.
+2. What is a service layer? Why do we use services?
+3. What is the difference between Repository Pattern and Service Pattern?
+4. What is Laravel Octane and when should we use it?
+5. How does Laravel implement caching internally?
+6. How do you design a payment gateway flow in Laravel?
+7. How do you implement WebSockets or real-time events?
+8. What are Jobs vs Events vs Listeners vs Queues?
+9. Explain how to use Supervisor with Laravel Queue Workers.
+10. How to design a multi-environment setup (dev/qa/uat/prod)?
+
+✅ 7. Testing (Mid-Senior Expectations)
+1. What is Feature Test vs Unit Test?
+2. How do you mock external APIs in tests?
+3. What is PestPHP?
+4. How do you write tests for FormRequests?
+5. What is database transaction rollback in testing?
+
+✅ 8. DevOps & Deployment (Senior Expectation)
+1. How do you deploy Laravel using GitHub Actions/GitLab CI?
+2. What is the correct permission for storage/cache directories?
+3. How do you configure logging in production?
+4. How do you schedule cron jobs using Laravel Scheduler?
+5. Explain how to configure Redis + Supervisor for queues.
+

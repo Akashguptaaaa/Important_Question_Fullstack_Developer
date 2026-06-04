@@ -1,0 +1,339 @@
+1) What are the different datatypes in JavaScript?
+ 
+    JavaScript primarily has two categories of data types: Primitive and Non-Primitive.
+
+   1) Primitive Data Types: These include String, Number, Boolean, Undefined, Null, BigInt, and Symbol.
+   2) Non-Primitive Data Types: These mainly include Object (which encompasses objects, arrays, functions, and dates).
+
+     In real-world applications, understanding and correctly utilizing these data types is fundamental. For example, using String for textual data, Number for numerical computations, Boolean for logical operations, Object for complex structures like user profiles, and Array for lists of items
+
+2) What is the difference between let, var and const?
+
+   let is used to declare a block-scoped variable that can be reassigned.
+   var is used to declare a global-scoped or function-scoped variable that can be reassigned.
+   const is used to declare a block-scoped variable that cannot be reassigned.
+
+- let is used when you need to declare a variable that you plan to change its value later.
+- var is used when you need to declare a variable that will be accessible globally or throughout the entire function scope.
+- const is used when you need to declare a variable that its value should not change.
+
+
+   Code snippet example:
+   let x = 5; // x can be reassigned later
+   var y = 10; // y can also be reassigned later
+   const z = 15; // z cannot be reassigned
+
+
+ 3)Explain the difference between null and undefined
+ ->   Null and undefined are both values in JavaScript 
+
+
+ 4) Explain the differences between the == and === operators in JavaScript
+ ->To summarize, the main difference between == and === operators is that == performs type coercion and checks for value equality, while === checks for both value and type equality. It is generally recommended to use the === operator for more predictable and reliable comparisons.
+
+
+ 5) Describe the features introduced in ES6
+-> ES6, also known as ECMAScript 2015, introduced several new features and improvements to the JavaScript language. Here is a concise and structured overview of some of the key features introduced in ES6:
+
+1) let and const: ES6 introduced block-scoped variables using the let and const keywords. let allows declaring variables that are limited to the block scope, while const is used for declaring constants that cannot be reassigned.
+
+2) Arrow Functions: Arrow functions provide a more concise syntax for writing function expressions. They have a shorter syntax, lexical this binding, and implicit return for one-liner functions.
+
+3) Template Literals: Template literals allow embedding expressions inside string literals using backticks (`). This feature provides an easier way to concatenate strings and variables, making the code more readable.
+
+4) Destructuring Assignment: Destructuring assignment allows extracting values from arrays or objects into individual variables. It provides a concise way to assign values and access nested properties.
+
+5) Spread Operator: The spread operator (...) allows expanding elements of an iterable (like an array or string) into individual elements. It can be used for array concatenation, function arguments, and object cloning.
+
+6) Classes: ES6 introduced class syntax for creating objects with a constructor and methods. It provides a more familiar syntax for defining classes and inheritance in JavaScript.
+
+7) Modules: ES6 introduced a standardized module system using the import and export keywords. Modules allow organizing code into separate files and provide better encapsulation and reusability.
+
+8) Promises: Promises provide a cleaner way to handle asynchronous operations. They represent the eventual completion (or failure) of an asynchronous operation and allow chaining multiple asynchronous operations together.
+
+9) Default Parameters: ES6 allows defining default values for function parameters. If a parameter is not provided, the default value will be used instead.
+
+10) Enhanced Object Literals: ES6 introduced enhancements to object literals, including shorthand property and method definitions, computed property names, and the ability to define setters and getters.
+
+These are just a few of the many features introduced in ES6. These additions have significantly improved the JavaScript language, making it more powerful, expressive, and easier to work with.
+
+
+6) Is javascript a statically typed or a dynamically typed language?
+-> JavaScript is a dynamically typed language. This means that:
+
+1) Type Determination: Variable types are determined at runtime, not at compile time.
+2) Type Flexibility: The same variable can hold different types of data during its lifetime. For example, a variable initially set to a number can later hold a string
+
+7) What is a callback function in JavaScript?
+
+->In JavaScript, much of the programming involves dealing with asynchronous operations like API requests, file operations, or timers. Without a mechanism to handle these asynchronous tasks, JavaScript code could become blocked or unresponsive while waiting for these operations to complete. Callbacks provide a way to ensure that certain code doesn’t execute until other code has finished execution, thus enabling non-blocking, asynchronous programming.
+
+A callback function is a function that is passed as an argument to another function and is executed after some operation has been completed. It allows you to handle asynchronous operations and ensures that certain code runs only after a specific task is finished.
+
+For example, consider the following code snippet that demonstrates a callback function:
+
+```javascriptfunction fetchData(callback) {
+    setTimeout(() => {
+        const data = "Data fetched from server";
+        callback(data); // Call the callback function with the fetched data
+    }, 2000); // Simulate a delay of 2 seconds
+}       
+function processData(data) {
+    console.log("Processing data: " + data);
+}
+fetchData(processData); // Pass the processData function as a callback
+```     
+
+
+8)What is the difference between querySelector and querySelectorAll?
+->querySelector and querySelectorAll are both methods provided by the Document Object Model (DOM) that allow developers to select elements from the document using CSS selectors. While they serve similar purposes, they differ in their return values and how they are typically used in web development.
+
+1) Return Value:
+   - querySelector: This method returns the first element that matches the specified CSS selector. If no elements match, it returns null.
+   - querySelectorAll: This method returns a static NodeList of all elements that match the specified CSS selector. If no elements match, it returns an empty NodeList.
+
+2) Usage:
+   - querySelector: It is commonly used when you want to select a single element from the document, such as a specific div, button, or input field. For example:
+     ```javascriptconst header = document.querySelector('h1'); // Selects the first <h1> element
+     ```
+   - querySelectorAll: It is used when you want to select multiple elements that match a specific selector, such as all paragraphs, list items, or elements with a certain class. For example:
+     ```javascriptconst paragraphs = document.querySelectorAll('p'); // Selects all <p> elements
+     ```    
+In summary, querySelector is used to select a single element and returns the first match, while querySelectorAll is used to select multiple elements and returns a NodeList of all matches.
+
+
+9)Differentiate between the rest and spread operators in javascript
+-> 1) Rest Operator:
+The rest operator is denoted by three dots (…) and is used to represent an indefinite number of arguments as an array. It is typically used in function parameters to gather all remaining arguments into an array.
+
+Example:
+```javascriptfunction sum(...numbers) {
+    return numbers.reduce((total, num) => total + num, 0);
+}
+console.log(sum(1, 2, 3)); // Output: 6
+``` 
+2) Spread Operator:
+The spread operator is also denoted by three dots (…) and is used to expand an iterable (like an array or string) into individual elements. It is commonly used for array manipulation, function arguments, and object cloning.
+Example:
+```javascriptconst arr1 = [1, 2, 3];
+const arr2 = [...arr1, 4, 5]; // Using spread operator to create a new array
+console.log(arr2); // Output: [1, 2, 3, 4, 5]
+```
+In summary, the rest operator gathers multiple arguments into an array, while the spread operator expands an iterable into individual elements. Both operators use the same syntax (three dots), but their functionality is different
+
+10) How many ways to create an object in javascript?
+->In JavaScript, there are several ways to create objects, each suited for different scenarios:
+
+Object Literals: The simplest and most common way to create objects. Use it for straightforward data structures that do not require methods or complex construction logic.
+```javascript const person = {
+    name: "Alice",
+    age: 30,
+    greet() {
+        console.log(`Hello, my name is ${this.name}`);
+    }
+};
+```
+Constructor Functions: Use this method when you need to create multiple instances of an object with similar properties and methods. It allows you to define a blueprint for creating objects.
+```javascript function Person(name, age) {
+    this.name = name;
+    this.age = age;
+    this.greet = function() {
+        console.log(`Hello, my name is ${this.name}`);
+    };
+}
+const person1 = new Person("Bob", 25);
+```
+ES6 Classes: Introduced in ES6, classes provide a more elegant and familiar syntax for creating objects and handling inheritance. Use this method for more complex object-oriented programming.
+```javascript class Person {
+    constructor(name, age) {
+        this.name = name;
+        this.age = age;
+    }
+    greet() {
+        console.log(`Hello, my name is ${this.name}`);
+    }
+}
+const person2 = new Person("Charlie", 35);
+```
+Object.create(): This method creates a new object with the specified prototype object and properties. It is useful when you want to create an object that inherits from another object.
+```javascript const personPrototype = {
+    greet() {
+        console.log(`Hello, my name is ${this.name}`);
+    }
+};
+const person3 = Object.create(personPrototype);
+person3.name = "Dave";
+person3.age = 40;
+```
+Factory Functions: A factory function is a function that returns a new object. It is a simple way to create objects without using classes or constructor functions.
+```javascript function createPerson(name, age) {
+    return {
+        name,
+        age,
+        greet() {
+            console.log(`Hello, my name is ${this.name}`);
+        }
+    };
+}
+const person4 = createPerson("Eve", 28);
+```
+In summary, you can create objects in JavaScript using object literals, constructor functions, ES6 classes, Object.create(), and factory functions. Each method has its own use cases and advantages depending on the complexity and requirements of your application.  
+
+
+11) What are modules and why do you need modules?
+-> Modules are a way to organize and encapsulate code into reusable, manageable pieces. They help in structuring large codebases by dividing the code into smaller, logical parts that can be easily maintained and reused.
+
+12) What is setTimeout?
+-> setTimeout is a built-in function in JavaScript that allows you to delay the execution of a specified function or piece of code. It takes two parameters: a function or code to be executed, and a time delay in milliseconds.
+
+Here is an example of how to use setTimeout in JavaScript:
+setTimeout(function() {
+// Code to be executed after the delay
+console.log("Delayed code executed!");
+}, 2000);
+
+13) What is type coercion?
+Type coercion in JavaScript refers to the automatic or implicit conversion of values from one data type to another. This can happen when performing operations that involve different data types, such as addition, comparison, or logical operations. JavaScript will attempt to convert the values to a common type in order to perform the operation.
+For example:
+```javascript 
+console.log(5 + "5"); // Output: "55" (number 5 is coerced to a string)
+console.log("10" - 5); // Output: 5 (string "10" is coerced to a number)
+console.log(true + 1); // Output: 2 (boolean true is coerced to 1)
+```
+In the first example, the number 5 is coerced to a string and concatenated with the string "5". In the second example, the string "10" is coerced to a number and then subtracted by 5. In the third example, the boolean true is coerced to the number 1 and added to 1, resulting in 2. Type coercion can lead to unexpected results if not handled carefully, so it's important to be aware of how JavaScript performs type coercion in different scenarios.     
+
+console.log(parseInt("10")); // Output: 10 (Converts string to integer)
+console.log(parseFloat("10.5")); // Output: 10.5 (Converts string to float)
+
+14) Explain array destructuring and object destructuring in JavaScript
+-> In JavaScript, managing data stored in arrays and objects is a common task. However, accessing individual elements or properties can become verbose and cumbersome, especially when dealing with nested structures. Destructuring simplifies this process by allowing a more concise and readable way to extract values from arrays or properties from objects.
+
+1) Array Destructuring:
+Array destructuring allows you to unpack values from an array into distinct variables. This is particularly useful when you want to assign multiple variables at once or when you want to skip certain values in the array. The syntax involves using square brackets [] on the left-hand side of the assignment.
+Example:
+```javascript const numbers = [1, 2, 3, 4, 5];
+const [first, second, ...rest] = numbers;
+console.log(first); // Output: 1
+console.log(second); // Output: 2
+console.log(rest); // Output: [3, 4, 5]
+```
+In this example, the first two elements of the array are assigned to the variables first and second, while the rest of the elements are collected into a new array called rest.     
+
+2) Object Destructuring:
+Object destructuring allows you to unpack properties from an object into distinct variables. This is useful for extracting specific properties from an object without having to access them individually. The syntax involves using curly braces {} on the left-hand side of the assignment.
+Example:    
+```javascript  const person = {
+    name: "Alice",
+    age: 30,
+    city: "New York"
+};
+const { name, age } = person;
+console.log(name); // Output: "Alice"
+console.log(age); // Output: 30
+```
+In this example, the properties name and age from the person object are extracted and assigned to variables with the same names. You can also assign them to variables with different names using the syntax:
+```javascript const { name: personName, age: personAge } = person;
+console.log(personName); // Output: "Alice"
+console.log(personAge); // Output: 30
+```
+In summary, array destructuring and object destructuring in JavaScript provide a convenient way to extract values from arrays and properties from objects, making the code more concise and easier to read. They are powerful features that can help improve the clarity and maintainability of your code when working with complex data structures
+
+
+15) What are template literals in JavaScript, and how do they differ from traditional string concatenation?
+-> Template literals are a way to create strings in JavaScript, offering more features compared to traditional string concatenation.
+
+1) Syntax: Template literals are enclosed by backticks (`) instead of single ('') or double ("") quotes used in traditional string concatenation.
+Example:
+```javascript const name = "Alice";
+const greeting = `Hello, ${name}!`; // Using template literals
+console.log(greeting); // Output: "Hello, Alice!"
+```
+2) Interpolation: Template literals allow for embedded expressions using the ${} syntax, making it easier to include variables and expressions directly within the string without needing to break the string and concatenate.
+Example:
+```javascript 
+const a = 5;
+const b = 10;
+const result = `The sum of ${a} and ${b} is ${a + b}.`; // Using template literals with expressions
+console.log(result); // Output: "The sum of 5 and 10 is 15."
+```
+3) Multiline Strings: Template literals can span multiple lines without the need for escape characters, making it easier to create formatted strings.
+Example:
+```javascript 
+const multilineString = `This is a multiline string.
+It can span multiple lines without needing escape characters.`;
+console.log(multilineString);
+```
+In contrast, traditional string concatenation would require using newline characters (\n) and concatenating multiple strings together, which can be less readable and more error-prone.
+Example:
+```javascript 
+const name = "Alice";
+const greeting = "Hello, " + name + "!"; // Using traditional string concatenation
+console.log(greeting); // Output: "Hello, Alice!"
+
+16) What are the differences between arrow functions and function expressions in JS?
+-> In JavaScript, both arrow functions and function expressions are used to define functions, but they have distinct characteristics and use cases. Arrow functions, introduced in ECMAScript 6 (ES6), offer a more concise syntax and have different behavior regarding the this keyword compared to traditional function expressions
+
+Syntax and Conciseness
+
+1) Arrow Functions: Provide a more concise syntax for writing functions. They eliminate the need for the function keyword and use the => syntax. For single-expression functions, they also omit the curly braces and return keyword.
+2) Function Expressions: Use the function keyword and require the function body to be enclosed in curly braces, with an explicit return statement if needed.
+
+    // Function expression
+const add = function(a, b) {
+  return a + b;
+};
+// Arrow function
+const add = (a, b) => a + b;
+
+17) What are default and named imports?
+In JavaScript, especially when working with modules, there are two primary ways to import functionality: default imports and named imports. These concepts are crucial for organizing and reusing code across different files.
+
+1) Default Imports: A default import allows you to import a single value or function from a module. When a module exports a default value, you can import it without using curly braces. You can also give it any name you like when importing.
+Example:
+// In math.js
+export default function add(a, b) {
+  return a + b;
+}
+// In another file
+import add from './math.js';
+console.log(add(2, 3)); // Output: 5    
+
+2) Named Imports: Named imports allow you to import specific values or functions that are exported from a module. When a module exports multiple values, you can import them using their exact names enclosed in curly braces.
+Example:
+// In math.js
+export function add(a, b) {
+  return a + b;
+}
+export function subtract(a, b) {
+  return a - b;
+}
+// In another file
+import { add, subtract } from './math.js';
+console.log(add(2, 3)); // Output: 5
+console.log(subtract(5, 2)); // Output: 3  
+
+18) What are high-order functions in JavaScript?
+High-order functions are functions that can take other functions as arguments or return functions as their result. They are a fundamental concept in functional programming and allow for more flexible and reusable code. High-order functions enable you to abstract away common patterns of behavior, making your code more concise and easier to read.
+Example:
+```javascript// A high-order function that takes a function as an argument
+function map(array, callback) {
+    const result = [];
+    for (let i = 0; i < array.length; i++) {
+        result.push(callback(array[i]));
+    }
+    return result;
+}
+// Using the high-order function with a callback
+const numbers = [1, 2, 3, 4];
+const squaredNumbers = map(numbers, function(num) {
+    return num * num;
+});
+console.log(squaredNumbers); // Output: [1, 4, 9, 16]
+```In this example, the map function is a high-order function that takes an array and a callback function. The callback function is applied to each element of the array, and the results are collected into a new array. High-order functions like map, filter, and reduce are commonly used in JavaScript to manipulate arrays and perform operations on collections of data. They allow for a more declarative style of programming, where you can focus on what you want to achieve rather than how to achieve it.  
+
+
+19) 
+
+
+
+

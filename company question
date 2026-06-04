@@ -1,0 +1,225 @@
+
+
+1) NeoSoft
+Design patterns and which one u have used?
+ 
+How do you create APIs in laravel?
+ 
+What is authentication & authorization?
+ 
+Http codes 401 & 403, 200, 201, 419, 500, 422
+ 
+How can you optimize the performance of a Laravel application?
+ 
+What is solid principle?
+ 
+OOPS and it's pillar
+ 
+Map, filter, reduce?
+ 
+What is Destructuring?
+ 
+What is closure in JavaScript?
+ 
+What is memoization in JavaScript?
+ 
+what are arrow function?
+ 
+Difference between DELETE, TRUNCATE, DROP?
+ 
+what is group by
+ 
+what is the diff. between where and having?
+ 
+What is CORS, CSRF & XSS??
+ 
+How do you handle production  api failures?
+ 
+Solve any one :- 
+
+i. Push value 1 in the start of the array without using helper methods...
+
+	let arr = [2,3,4,5]
+ 
+ii. var name = "India is great";
+
+	Every letter occurrences count
+
+
+ 2) Gurnimpact
+ 1) pattren
+ 2) even or odd
+ 3) mathematical question 
+ 4) n+1 query optimize
+ 
+3) infino 
+
+ 1) n+1 query optimize
+ 2) sql query 
+ 3) 
+
+
+
+4) prasuk jain 
+
+1) nuber of repeat element in the array 
+2) palindrom 
+3) 3 higest salary 
+4) cors,csrf,xss
+
+
+1. What is the difference between hasOne, hasMany, and belongsTo relationships in Laravel?
+sol->hasOne -> One record owns one record.
+     hasMany->One record owns multiple records.
+     belongsTo->Child table points to parent table.
+ 
+2. Explain Laravel Service Container and why it is used.
+sol->Service Container is Laravel's Dependency Injection container.
+
+ 
+3. What is middleware in Laravel? Give one real example.
+->Middleware filters HTTP requests before reaching controller.
+
+ 
+4. Difference between GET, POST, PUT, and DELETE requests in REST API?
+
+| Method | Purpose     |
+| ------ | ----------- |
+| GET    | Fetch data  |
+| POST   | Create data |
+| PUT    | Update data |
+| DELETE | Remove data |
+
+
+ 
+5. What is eager loading in Laravel and why do we use it?
+sol-> N+1 Query Problem
+ 
+6. Difference between where(), first(), and find() in Eloquent?
+ 
+7. What is the difference between INNER JOIN and LEFT JOIN in SQL?
+sol-> Only matching records. & All left table records.
+
+SELECT *
+FROM users
+INNER JOIN orders
+ON users.id = orders.user_id;
+
+
+SELECT *
+FROM users
+LEFT JOIN orders
+ON users.id = orders.user_id;
+
+ 
+8. Write SQL query to find the second highest salary from employee table.
+sol-> 
+SELECT MAX(salary)
+FROM employees
+WHERE salary <
+(
+SELECT MAX(salary)
+FROM employees
+);
+
+--------------------------------
+SELECT salary
+FROM employees
+ORDER BY salary DESC
+LIMIT 1 OFFSET 1;
+
+------------------------------------
+SELECT DISTINCT salary
+FROM employees
+ORDER BY salary DESC
+LIMIT 1 OFFSET 1;
+ 
+9. What are database indexes and why are they important?
+sol
+
+Without Index
+Full Table Scan
+
+With Index
+Direct Lookup
+
+ex:- CREATE INDEX idx_email
+ON users(email);
+ 
+10. Difference between DELETE, TRUNCATE, and DROP in SQL?
+
+ 
+11. What is SQL Injection, and how does Laravel help prevent it?
+    sol- Attack where malicious SQL is inserted.
+
+
+ 
+12. What is CSRF attack, and how does Laravel protect against it?…
+Sol-> Cross Site Request Forgery
+
+
+
+
+1)Duplicate Fetch employees query
+
+SELECT email, COUNT(*)
+FROM employees
+GROUP BY email
+HAVING COUNT(*) > 1;
+
+2)second highest salary
+3)Delete duplicate employees
+
+DELETE e1
+FROM employees e1
+JOIN employees e2
+ON e1.email = e2.email
+AND e1.id > e2.id;
+
+ 
+ 
+1) If a query is fast in development but slow in production
+sol
+1. Missing Index
+3. N+1 Query
+
+2) how will secure api 
+1) Authentication
+2) Authorization
+3) Rate Limiting
+4) HTTPS
+5) Input Validation
+6) Encryption
+
+
+3) Difference between JWT and Sanctum token in Laravel:
+
+| JWT                    | Sanctum    |
+| ---------------------- | ---------- |
+| Stateless              | Stateful   |
+| Third-party APIs       | SPA/Mobile |
+| Token contains payload | DB token   |
+| Complex                | Easy       |
+
+3) what is rest 
+REST = Representational State Transfer
+
+4) how to avoid duplicate entry in db
+
+
+questions asked Quest to travel
+
+1) Microservice vs api
+2) Super-Global variable
+3) Csrf token
+4) Curl function
+5)How is csrf token work
+
+
+Coding Question 
+He give me one string and each character count
+
+
+
+core php pls focus as well,
+Basic with advance

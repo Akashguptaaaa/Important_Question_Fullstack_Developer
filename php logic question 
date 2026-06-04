@@ -1,0 +1,189 @@
+<?php
+// Helper function to get length of string (since we can’t use strlen)
+function getLength($str) {
+    $count = 0;
+    while (isset($str[$count])) {
+        $count++;
+    }
+    return $count;
+}
+
+// 1️⃣ Reverse a String (no built-ins)
+function reverseString($str) {
+    $rev = '';
+    $len = getLength($str);
+    for ($i = $len - 1; $i >= 0; $i--) {
+        $rev .= $str[$i];
+    }
+    return $rev;
+}
+
+// 2️⃣ Check Palindrome
+function isPalindrome($str) {
+    $len = getLength($str);
+    for ($i = 0; $i < $len / 2; $i++) {
+        if ($str[$i] != $str[$len - $i - 1]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+// 3️⃣ Check Anagram
+function isAnagram($str1, $str2) {
+    $len1 = getLength($str1);
+    $len2 = getLength($str2);
+
+    if ($len1 != $len2) return false;
+
+    $count = [];
+    for ($i = 0; $i < $len1; $i++) {
+        $ch = strtolower($str1[$i]);
+        if ($ch == ' ') continue;
+        $count[$ch] = isset($count[$ch]) ? $count[$ch] + 1 : 1;
+    }
+
+    for ($i = 0; $i < $len2; $i++) {
+        $ch = strtolower($str2[$i]);
+        if ($ch == ' ') continue;
+        if (!isset($count[$ch])) return false;
+        $count[$ch]--;
+        if ($count[$ch] == 0) unset($count[$ch]);
+    }
+
+    return empty($count);
+}
+
+// 4️⃣ First Non-Repeated Character
+function firstNonRepeatedChar($str) {
+    $len = getLength($str);
+    $count = [];
+    for ($i = 0; $i < $len; $i++) {
+        $ch = $str[$i];
+        $count[$ch] = isset($count[$ch]) ? $count[$ch] + 1 : 1;
+    }
+    foreach ($count as $ch => $num) {
+        if ($num == 1) return $ch;
+    }
+    return null;
+}
+
+// 5️⃣ Longest Substring Without Repeating Characters
+function longestUniqueSubstring($str) {
+    $len = getLength($str);
+    $maxLen = 0;
+    $longest = '';
+
+    for ($i = 0; $i < $len; $i++) {
+        $visited = [];
+        $temp = '';
+        for ($j = $i; $j < $len; $j++) {
+            $ch = $str[$j];
+            if (isset($visited[$ch])) break;
+            $visited[$ch] = true;
+            $temp .= $ch;
+        }
+        $tempLen = getLength($temp);
+        if ($tempLen > $maxLen) {
+            $maxLen = $tempLen;
+            $longest = $temp;
+        }
+    }
+    return $longest;
+}
+
+// 6️⃣ Longest Palindromic Substring
+function longestPalindrome($str) {
+    $len = getLength($str);
+    $longest = '';
+
+    for ($i = 0; $i < $len; $i++) {
+        for ($j = $i; $j < $len; $j++) {
+            $sub = '';
+            for ($k = $i; $k <= $j; $k++) {
+                $sub .= $str[$k];
+            }
+            if (isPalindrome($sub) && getLength($sub) > getLength($longest)) {
+                $longest = $sub;
+            }
+        }
+    }
+    return $longest;
+}
+
+// 7️⃣ Check if One String is Rotation of Another
+function isRotation($str1, $str2) {
+    $len1 = getLength($str1);
+    $len2 = getLength($str2);
+    if ($len1 != $len2) return false;
+
+    for ($i = 0; $i < $len1; $i++) {
+        $rotated = '';
+        // Create rotation manually
+        for ($j = $i; $j < $len1; $j++) $rotated .= $str1[$j];
+        for ($j = 0; $j < $i; $j++) $rotated .= $str1[$j];
+        if ($rotated === $str2) return true;
+    }
+    return false;
+}
+
+// 8️⃣ Find Duplicate Characters
+function findDuplicates($str) {
+    $len = getLength($str);
+    $count = [];
+    $duplicates = [];
+
+    for ($i = 0; $i < $len; $i++) {
+        $ch = $str[$i];
+        $count[$ch] = isset($count[$ch]) ? $count[$ch] + 1 : 1;
+    }
+    foreach ($count as $ch => $c) {
+        if ($c > 1) $duplicates[] = $ch;
+    }
+    return $duplicates;
+}
+
+// 9️⃣ Count Vowels
+function countVowels($str) {
+    $vowels = ['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'];
+    $count = 0;
+    $len = getLength($str);
+
+    for ($i = 0; $i < $len; $i++) {
+        foreach ($vowels as $v) {
+            if ($str[$i] == $v) {
+                $count++;
+                break;
+            }
+        }
+    }
+    return $count;
+}
+
+// 🔟 Remove Whitespaces
+function removeWhitespaces($str) {
+    $result = '';
+    $len = getLength($str);
+    for ($i = 0; $i < $len; $i++) {
+        if ($str[$i] != ' ') {
+            $result .= $str[$i];
+        }
+    }
+    return $result;
+}
+
+// ---------------------------
+// Test Examples
+// ---------------------------
+echo "1) Reverse: " . reverseString("hello") . "\n";
+echo "2) Palindrome: " . (isPalindrome("madam") ? "Yes" : "No") . "\n";
+echo "3) Anagram: " . (isAnagram("listen", "silent") ? "Yes" : "No") . "\n";
+echo "4) First Non-Repeated: " . firstNonRepeatedChar("aabbcdeff") . "\n";
+echo "5) Longest Unique Substring: " . longestUniqueSubstring("abcabcbb") . "\n";
+echo "6) Longest Palindrome: " . longestPalindrome("babad") . "\n";
+echo "7) Rotation: " . (isRotation("abcd", "cdab") ? "Yes" : "No") . "\n";
+echo "8) Duplicates: " . implode(", ", findDuplicates("programming")) . "\n";
+echo "9) Vowels Count: " . countVowels("Beautiful") . "\n";
+echo "10) No Spaces: " . removeWhitespaces("I am Akash") . "\n";
+
+?>

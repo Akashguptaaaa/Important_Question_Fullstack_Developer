@@ -1,0 +1,114 @@
+DSA Session-3
+
+Array-------------Concept
+Collection in Javascript
+Arrays,object,Map,Set.
+
+
+Collection,Liberary,Package
+
+array(push(append the data in back),
+pop(remove the element from the last),
+shift(remove from starting element),
+unshift(add in the first of start of array element))
+
+Indexes.......
+Length........
+
+
+arr = [10,20,4,5,80];
+length = 5;
+last = length-1;
+
+Time complexity o(n)
+space complexity o(n+1)
+
+
+
+
+Unshift
+arr = [1,2,3,4,5,6];
+
+function shiftfunc(arr,x){
+   let n = arr.length;
+   let brr = new Array(n+1); 
+   
+    brr[0] = x;
+    for(let i = 0;i<n;i++){
+      brr[i+1] = arr[i];
+    }
+    
+    console.log(brr);  
+}
+
+
+
+Reverse Array
+
+function reverseFunc(arr){
+  let n = arr.length;
+  let brr = new Array(n);
+  
+  for(let i = 0;i<n;i++){
+    brr[i] = arr[n-i-1];
+  }
+  
+  console.log(brr);
+}
+
+
+reverseFunc([2,4,10,18]);
+
+Time complexity 0(N)
+
+How do we recognize time complexity and space complexity.
+
+Problem 1.
+function findElement(n,arr,x){
+  for(let i = 0;i<n;i++){
+     if(arr[i] == x){
+       return i;
+     }
+  }
+  return -1;
+}
+ 
+ 
+Problem 2.(left Rotation the array) O(N).........
+function rotation(arr){
+let n = arr.length;
+let brr = new Array(n);
+
+	for(let i=0;i<n-1;i++){
+	  brr[i] = arr[i+1];
+	}
+
+brr[n-1] = arr[0]
+return brr;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
